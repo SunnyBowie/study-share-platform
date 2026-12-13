@@ -40,6 +40,6 @@
         android:id="@+id/btnGoRegister"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="没有账号？去注册"
-        style="?android:attr/borderlessButtonStyle" />
+        android:text="注册新账号"
+        android:layout_marginTop="8dp" />
 </LinearLayout>

@@ -1,6 +1,7 @@
 package com.example.share.api;
 
 import android.content.Context;
+import android.util.Log;
 
 import com.example.share.api.model.Material;
 import com.example.share.api.model.Post;
@@ -185,6 +186,9 @@ public class ApiService {
                 throw new ApiException(resp.code(), extractError(body));
             }
             return body;
+        } catch (IOException e) {
+            Log.e("Share", "网络请求失败 URL=" + request.url(), e);
+            throw e;
         }
     }
 
