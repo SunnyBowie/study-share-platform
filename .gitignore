@@ -16,7 +16,7 @@ uploads/
 target/
 
 # Superpowers scratch
-.superpowers/sdd/
+.superpowers/
 
 # OS
 .DS_Store
