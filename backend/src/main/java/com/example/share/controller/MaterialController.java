@@ -13,6 +13,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -78,5 +79,21 @@ public class MaterialController {
             @RequestParam(value = "category", required = false) String category,
             @RequestParam(value = "q", required = false) String q) {
         return materialService.list(owner, category, q).stream().map(MaterialView::map).toList();
+    }
+
+    @PostMapping("/{id}/save")
+    public Map<String, String> save(@PathVariable long id,
+                                    @RequestHeader(value = "Authorization", required = false) String auth) {
+        User me = authService.requireUser(auth);
+        materialService.save(me.getId(), id);
+        return Map.of("status", "ok");
+    }
+
+    @DeleteMapping("/{id}/save")
+    public Map<String, String> unsave(@PathVariable long id,
+                                      @RequestHeader(value = "Authorization", required = false) String auth) {
+        User me = authService.requireUser(auth);
+        materialService.unsave(me.getId(), id);
+        return Map.of("status", "ok");
     }
 }

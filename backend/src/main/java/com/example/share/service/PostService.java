@@ -1,8 +1,10 @@
 package com.example.share.service;
 
+import com.example.share.dao.MaterialDao;
 import com.example.share.dao.PostDao;
 import com.example.share.dao.ReplyDao;
 import com.example.share.exception.NotFoundException;
+import com.example.share.model.Material;
 import com.example.share.model.Post;
 import com.example.share.model.Reply;
 import com.example.share.model.User;
@@ -15,19 +17,30 @@ public class PostService {
 
     private final PostDao postDao;
     private final ReplyDao replyDao;
+    private final MaterialDao materialDao;
 
-    public PostService(PostDao postDao, ReplyDao replyDao) {
+    public PostService(PostDao postDao, ReplyDao replyDao, MaterialDao materialDao) {
         this.postDao = postDao;
         this.replyDao = replyDao;
+        this.materialDao = materialDao;
     }
 
-    public Post createPost(String title, String content, User author) {
+    public Post createPost(String title, String content, List<Long> materialIds, User author) {
         Post p = new Post();
         p.setAuthorId(author.getId());
         p.setTitle(title);
         p.setContent(content);
         long id = postDao.insert(p);
+        if (materialIds != null) {
+            for (Long mid : materialIds) {
+                postDao.addMaterial(id, mid, author.getId());
+            }
+        }
         return postDao.findById(id);
+    }
+
+    public List<Material> listMaterials(long postId) {
+        return materialDao.listByPost(postId);
     }
 
     public List<Post> list() {

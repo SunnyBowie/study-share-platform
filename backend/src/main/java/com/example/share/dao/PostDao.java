@@ -47,6 +47,11 @@ public class PostDao {
         });
     }
 
+    public void addMaterial(long postId, long materialId, long userId) {
+        jdbcTemplate.update("INSERT INTO post_materials(post_id, material_id, added_by, created_at) VALUES(?,?,?,?)",
+                postId, materialId, userId, String.valueOf(System.currentTimeMillis()));
+    }
+
     public Post findById(long id) {
         List<Post> list = jdbcTemplate.query(SELECT + "WHERE p.id = ?", (rs, i) -> mapRow(rs), id);
         return list.isEmpty() ? null : list.get(0);

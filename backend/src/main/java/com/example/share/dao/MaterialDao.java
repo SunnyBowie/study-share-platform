@@ -79,6 +79,25 @@ public class MaterialDao {
         return jdbcTemplate.query(sql.toString(), (rs, i) -> mapRow(rs), args.toArray());
     }
 
+    public List<Material> listByPost(long postId) {
+        return jdbcTemplate.query(
+                "SELECT m.id, m.owner_id, u.nickname, m.title, m.description, m.category, " +
+                        "m.stored_name, m.original_name, m.size, m.created_at " +
+                        "FROM post_materials pm JOIN materials m ON pm.material_id = m.id " +
+                        "LEFT JOIN users u ON m.owner_id = u.id WHERE pm.post_id = ? ORDER BY pm.id ASC",
+                (rs, i) -> mapRow(rs), postId);
+    }
+
+    public List<Material> listLibrary(long userId) {
+        return jdbcTemplate.query(
+                "SELECT m.id, m.owner_id, u.nickname, m.title, m.description, m.category, " +
+                        "m.stored_name, m.original_name, m.size, m.created_at " +
+                        "FROM materials m LEFT JOIN users u ON m.owner_id = u.id " +
+                        "LEFT JOIN user_materials um ON um.material_id = m.id " +
+                        "WHERE m.owner_id = ? OR um.user_id = ? ORDER BY m.id DESC",
+                (rs, i) -> mapRow(rs), userId, userId);
+    }
+
     private Material mapRow(ResultSet rs) throws SQLException {
         Material m = new Material();
         m.setId(rs.getLong("id"));

@@ -36,7 +36,7 @@ public class PostController {
     public ResponseEntity<Map<String, Object>> createPost(@RequestBody CreatePostRequest req,
                                                           @RequestHeader(value = "Authorization", required = false) String auth) {
         User author = authService.requireUser(auth);
-        Post p = postService.createPost(req.title, req.content, author);
+        Post p = postService.createPost(req.title, req.content, req.materialIds, author);
         return ResponseEntity.status(HttpStatus.CREATED).body(PostView.map(p));
     }
 
@@ -48,7 +48,7 @@ public class PostController {
     @GetMapping("/posts/{id}")
     public Map<String, Object> getPost(@PathVariable long id) {
         Post p = postService.getPost(id);
-        return PostView.detail(p, postService.listReplies(id), List.of());
+        return PostView.detail(p, postService.listReplies(id), postService.listMaterials(id));
     }
 
     @PostMapping("/posts/{id}/replies")

@@ -1,6 +1,7 @@
 package com.example.share.service;
 
 import com.example.share.dao.MaterialDao;
+import com.example.share.dao.UserMaterialDao;
 import com.example.share.exception.NotFoundException;
 import com.example.share.model.Material;
 import com.example.share.model.User;
@@ -22,10 +23,13 @@ import java.util.UUID;
 public class MaterialService {
 
     private final MaterialDao materialDao;
+    private final UserMaterialDao userMaterialDao;
     private final String uploadDir;
 
-    public MaterialService(MaterialDao materialDao, @Value("${app.upload.dir:uploads}") String uploadDir) {
+    public MaterialService(MaterialDao materialDao, UserMaterialDao userMaterialDao,
+                           @Value("${app.upload.dir:uploads}") String uploadDir) {
         this.materialDao = materialDao;
+        this.userMaterialDao = userMaterialDao;
         this.uploadDir = uploadDir;
     }
 
@@ -71,5 +75,22 @@ public class MaterialService {
 
     public File loadFile(Material m) {
         return Paths.get(uploadDir).resolve(m.getStoredName()).toFile();
+    }
+
+    public void save(long userId, long materialId) {
+        getById(materialId);
+        userMaterialDao.save(userId, materialId);
+    }
+
+    public void unsave(long userId, long materialId) {
+        userMaterialDao.unsave(userId, materialId);
+    }
+
+    public List<Material> listLibrary(long userId) {
+        return materialDao.listLibrary(userId);
+    }
+
+    public List<Material> listByPost(long postId) {
+        return materialDao.listByPost(postId);
     }
 }
