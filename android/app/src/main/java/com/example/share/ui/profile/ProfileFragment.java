@@ -49,7 +49,9 @@ public class ProfileFragment extends Fragment {
         recyclerView = view.findViewById(R.id.recycler_my_posts);
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
         adapter = new PostAdapter(post -> startActivity(
-                new Intent(getContext(), PostDetailActivity.class).putExtra("postId", post.id)));
+                new Intent(getContext(), PostDetailActivity.class).putExtra("postId", post.id)),
+                userId -> startActivity(new Intent(getContext(), UserProfileActivity.class)
+                        .putExtra("userId", userId)));
         recyclerView.setAdapter(adapter);
 
         view.findViewById(R.id.btnEditProfile).setOnClickListener(v ->

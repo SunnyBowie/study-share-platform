@@ -17,6 +17,7 @@ import com.example.share.R;
 import com.example.share.adapter.PostAdapter;
 import com.example.share.api.ApiService;
 import com.example.share.api.model.Post;
+import com.example.share.ui.profile.UserProfileActivity;
 
 import java.util.List;
 
@@ -39,6 +40,10 @@ public class HomeFragment extends Fragment {
         adapter = new PostAdapter(post -> {
             Intent i = new Intent(getContext(), PostDetailActivity.class);
             i.putExtra("postId", post.id);
+            startActivity(i);
+        }, userId -> {
+            Intent i = new Intent(getContext(), UserProfileActivity.class);
+            i.putExtra("userId", userId);
             startActivity(i);
         });
         recyclerView.setAdapter(adapter);

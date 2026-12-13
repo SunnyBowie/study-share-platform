@@ -20,6 +20,7 @@ import com.example.share.api.ApiService;
 import com.example.share.api.model.Material;
 import com.example.share.api.model.PostDetail;
 import com.example.share.ui.materials.MaterialDetailActivity;
+import com.example.share.ui.profile.UserProfileActivity;
 import com.example.share.util.TimeUtil;
 
 public class PostDetailActivity extends AppCompatActivity {
@@ -69,6 +70,8 @@ public class PostDetailActivity extends AppCompatActivity {
     private void render(PostDetail detail) {
         tvTitle.setText(detail.title);
         tvMeta.setText(detail.authorName + " · " + TimeUtil.format(detail.createdAt));
+        tvMeta.setOnClickListener(v -> startActivity(new Intent(this, UserProfileActivity.class)
+                .putExtra("userId", detail.authorId)));
         tvContent.setText(detail.content);
         Linkify.addLinks(tvContent, Linkify.WEB_URLS);
         replyAdapter.submit(detail.replies);

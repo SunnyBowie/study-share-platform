@@ -106,4 +106,14 @@ class UserControllerTest extends BaseIntegrationTest {
                         .content("{\"username\":\"dave\",\"password\":\"newpw\"}"))
                 .andExpect(status().isOk());
     }
+
+    @Test
+    void meReturnsCounts() throws Exception {
+        String token = registerAndLogin("eve");
+        upload(token, "a");
+        createPost(token, "帖子");
+        mockMvc.perform(get("/api/user/me").header("Authorization", "Bearer " + token))
+                .andExpect(jsonPath("$.materialCount").value(1))
+                .andExpect(jsonPath("$.postCount").value(1));
+    }
 }

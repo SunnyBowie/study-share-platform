@@ -46,7 +46,15 @@ public class MaterialsFragment extends Fragment {
         adapter = new MaterialAdapter(material -> startActivity(
                 new Intent(getContext(), MaterialDetailActivity.class).putExtra("materialId", material.id)));
         recyclerView.setAdapter(adapter);
+        view.findViewById(R.id.btnUpload).setOnClickListener(v ->
+                startActivity(new Intent(getContext(), UploadMaterialActivity.class)));
         buildCategories();
+        load();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
         load();
     }
 

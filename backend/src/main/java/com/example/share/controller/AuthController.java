@@ -2,6 +2,7 @@ package com.example.share.controller;
 
 import com.example.share.model.User;
 import com.example.share.service.AuthService;
+import com.example.share.service.UserService;
 import com.example.share.util.UserView;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,9 +21,11 @@ import java.util.Map;
 public class AuthController {
 
     private final AuthService authService;
+    private final UserService userService;
 
-    public AuthController(AuthService authService) {
+    public AuthController(AuthService authService, UserService userService) {
         this.authService = authService;
+        this.userService = userService;
     }
 
     @PostMapping("/register")
@@ -49,7 +52,8 @@ public class AuthController {
 
     @GetMapping("/user/me")
     public Map<String, Object> me(@RequestHeader(value = "Authorization", required = false) String auth) {
-        return UserView.map(authService.requireUser(auth));
+        User u = authService.requireUser(auth);
+        return UserView.mapWithCounts(u, userService.countMaterials(u.getId()), userService.countPosts(u.getId()));
     }
 
     private String extractToken(String authorizationHeader) {

@@ -21,11 +21,17 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.VH> {
         void onClick(Post post);
     }
 
+    public interface OnAuthorClick {
+        void onClick(long userId);
+    }
+
     private final List<Post> items = new ArrayList<>();
     private final OnPostClick listener;
+    private final OnAuthorClick authorListener;
 
-    public PostAdapter(OnPostClick listener) {
+    public PostAdapter(OnPostClick listener, OnAuthorClick authorListener) {
         this.listener = listener;
+        this.authorListener = authorListener;
     }
 
     public void submit(List<Post> posts) {
@@ -48,7 +54,9 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.VH> {
         Post p = items.get(position);
         h.title.setText(p.title);
         h.content.setText(p.content);
-        h.meta.setText(p.authorName + " · " + p.replyCount + " 回复 · " + TimeUtil.format(p.createdAt));
+        h.author.setText(p.authorName);
+        h.author.setOnClickListener(v -> authorListener.onClick(p.authorId));
+        h.meta.setText(p.replyCount + " 回复 · " + TimeUtil.format(p.createdAt));
         h.itemView.setOnClickListener(v -> listener.onClick(p));
     }
 
@@ -60,12 +68,14 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.VH> {
     static class VH extends RecyclerView.ViewHolder {
         final TextView title;
         final TextView content;
+        final TextView author;
         final TextView meta;
 
         VH(@NonNull View itemView) {
             super(itemView);
             title = itemView.findViewById(R.id.tvTitle);
             content = itemView.findViewById(R.id.tvContent);
+            author = itemView.findViewById(R.id.tvAuthor);
             meta = itemView.findViewById(R.id.tvMeta);
         }
     }

@@ -38,7 +38,9 @@ public class UserProfileActivity extends AppCompatActivity {
         RecyclerView recyclerView = findViewById(R.id.recycler_posts);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         adapter = new PostAdapter(post -> startActivity(
-                new Intent(this, PostDetailActivity.class).putExtra("postId", post.id)));
+                new Intent(this, PostDetailActivity.class).putExtra("postId", post.id)),
+                userId -> startActivity(new Intent(this, UserProfileActivity.class)
+                        .putExtra("userId", userId)));
         recyclerView.setAdapter(adapter);
         load();
     }
