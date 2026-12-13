@@ -1,0 +1,23 @@
+# Gradle
+.gradle/
+build/
+**/build/
+
+# Android / IDE
+local.properties
+*.iml
+.idea/
+.cxx/
+captures/
+
+# Backend runtime artifacts
+*.db
+uploads/
+target/
+
+# Superpowers scratch
+.superpowers/sdd/
+
+# OS
+.DS_Store
+Thumbs.db
