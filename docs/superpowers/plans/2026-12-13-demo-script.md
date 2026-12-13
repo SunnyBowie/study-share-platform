@@ -4,13 +4,12 @@
 
 1. 打开终端，进入 `backend/` 目录。
 2. 运行（首次会下载依赖）：
-   ```
-   GRADLE_USER_HOME=D:/gradle ./gradlew bootRun
-   ```
+   - **PowerShell**：`.\gradlew.bat bootRun`
+   - **Git Bash**：`./gradlew bootRun`
    看到 `Started ShareApplication` 即成功，监听 8080 端口。
 3. 验证：浏览器打开 `http://localhost:8080/api/health`，应返回 `{"status":"ok"}`。
 
-> 说明：`GRADLE_USER_HOME=D:/gradle` 是因为本机用户名是中文，Gradle 测试/启动用 ASCII 路径更稳；运行后端其实也可以不设，但建议统一加。
+> 注意：启动服务器（bootRun）**不需要**设环境变量。只有「跑后端测试」`./gradlew test` 时，因为本机用户名是中文，测试 worker 会报错，才需要先设 `GRADLE_USER_HOME=D:/gradle`（PowerShell 里是 `$env:GRADLE_USER_HOME="D:\gradle"`）。日常演示用不到。
 
 ## 二、运行 App
 
