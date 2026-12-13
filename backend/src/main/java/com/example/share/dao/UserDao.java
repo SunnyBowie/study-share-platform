@@ -64,6 +64,18 @@ public class UserDao {
         return rows > 0;
     }
 
+    public long countMaterials(long userId) {
+        Long n = jdbcTemplate.queryForObject("SELECT COUNT(*) FROM materials WHERE owner_id = ?",
+                (rs, i) -> rs.getLong(1), userId);
+        return n == null ? 0 : n;
+    }
+
+    public long countPosts(long userId) {
+        Long n = jdbcTemplate.queryForObject("SELECT COUNT(*) FROM posts WHERE author_id = ?",
+                (rs, i) -> rs.getLong(1), userId);
+        return n == null ? 0 : n;
+    }
+
     private User mapRow(ResultSet rs) throws SQLException {
         User u = new User();
         u.setId(rs.getLong("id"));
