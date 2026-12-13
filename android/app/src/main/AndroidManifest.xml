@@ -19,6 +19,26 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity android:name=".ui.login.LoginActivity" android:exported="false" />
+        <activity android:name=".ui.login.RegisterActivity" android:exported="false" />
+        <activity android:name=".ui.home.PostDetailActivity" android:exported="false" />
+        <activity android:name=".ui.home.CreatePostActivity" android:exported="false" />
+        <activity android:name=".ui.materials.MaterialDetailActivity" android:exported="false" />
+        <activity android:name=".ui.materials.UploadMaterialActivity" android:exported="false" />
+        <activity android:name=".ui.materials.MyLibraryActivity" android:exported="false" />
+        <activity android:name=".ui.profile.UserProfileActivity" android:exported="false" />
+        <activity android:name=".ui.profile.EditProfileActivity" android:exported="false" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
     </application>
 
 </manifest>
