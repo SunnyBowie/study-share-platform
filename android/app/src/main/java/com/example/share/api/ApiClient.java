@@ -8,8 +8,10 @@ import okhttp3.OkHttpClient;
 
 public class ApiClient {
 
-    // 模拟器访问本机用 10.0.2.2；真机改成电脑局域网 IP，例如 http://192.168.x.x:8080
-    public static final String BASE_URL = "http://10.0.2.2:8080";
+    // 连宿主机后端。用电脑的 WLAN 局域网 IP（模拟器和真机都连这个）。
+    // 注意：IP 是动态的，连不上时用 `ipconfig` 查最新「WLAN 的 IPv4」改这里。
+    // 旧方案 10.0.2.2（模拟器 NAT 回环）在部分模拟器上会丢 App 的包，故改用局域网 IP。
+    public static final String BASE_URL = "http://10.185.1.108:8080";
 
     private static OkHttpClient client;
     private static Gson gson;
